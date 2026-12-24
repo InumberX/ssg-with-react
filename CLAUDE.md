@@ -113,4 +113,4 @@ Push to any branch triggers GitHub Actions (`push.yml`): a `lint` job (format ch
 
 - Branch prefixes: `feature/*`, `bugfix/*`, `hotfix/*`
 - Push to `develop` creates a release PR to `main`, or refreshes the list of unreleased PRs in its body. It is opened with `GITHUB_TOKEN`, so any `pull_request` workflow it starts waits for a manual approval — fine while CI runs on `push`; switch to a GitHub App token before adding a `pull_request` workflow
-- Push to `main` auto-generates a release tag (`v{YYYY.MM.DD}-{count}`), using the release PR's body as the notes
+- Push to `main` auto-generates a release tag (`v{YYYY.MM.DD}-{count}`), using the release PR's body as the notes, with each PR's title added after its number

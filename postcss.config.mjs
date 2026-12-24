@@ -295,6 +295,7 @@ const config = {
     },
     'postcss-custom-media': {},
     'postcss-nested': {},
+    autoprefixer: {},
   },
 }
 

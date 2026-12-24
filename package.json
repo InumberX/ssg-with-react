@@ -45,7 +45,7 @@
     "@vitejs/plugin-react": "^6.4.0",
     "classnames": "^2.5.1",
     "jsdom": "^31.3.0",
-    "minista": "^4.0.6",
+    "minista": "^5.1.3",
     "oxfmt": "^0.57.0",
     "oxlint": "^1.72.0",
     "postcss": "^8.5.16",

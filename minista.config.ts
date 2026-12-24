@@ -1,13 +1,12 @@
 import {
   defineConfig,
   pluginBeautify,
-  pluginEntry,
   pluginImage,
   pluginSsg,
 } from 'minista'
 
 // CSS・画像・フォントを種類ごとに別ディレクトリへ出力する
-// （pluginEntry経由のアセット名はソースパスを含むためbasenameに正規化する）
+// （アセット名はソースパスを含むためbasenameに正規化する）
 const assetFileNames = (assetInfo: { name?: string }) => {
   const name = assetInfo.name ?? ''
   const fileName = name.substring(name.lastIndexOf('/') + 1) || name
@@ -31,9 +30,9 @@ export default defineConfig(({ command, isSsrBuild }) => {
     base: './',
     plugins: [
       pluginSsg(),
-      pluginEntry(),
       pluginImage({ optimize: { outName: '[name]' } }),
-      pluginBeautify({ src: ['**/*.{html,css,js}'] }),
+      // CSSの整形はassetFileNamesが固定の文字列でないと使えないため、対象から外す
+      pluginBeautify({ src: ['**/*.{html,js}'] }),
     ],
     resolve: {
       // tsconfig.jsonのpaths（~/）をVite標準機能で解決する
@@ -45,11 +44,14 @@ export default defineConfig(({ command, isSsrBuild }) => {
     },
     build: {
       outDir: isBuild ? 'dist' : undefined,
+      cssMinify: false,
       // SSRビルドを壊さないよう、出力設定は通常ビルド時のみ適用する
       ...(isBuild
         ? {
             rolldownOptions: {
               output: {
+                // pluginBeautifyでJSを整形するには圧縮を切る必要がある
+                minify: false,
                 assetFileNames,
                 chunkFileNames: 'assets/js/[name].js',
                 entryFileNames: 'assets/js/[name].js',

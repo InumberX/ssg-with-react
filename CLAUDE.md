@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Static site generator built with React 19, TypeScript, and [Minista v4](https://minista.qranoko.jp/). Minista v4 runs as a wrapper around Vite — the config is a standard Vite config and SSG/asset features are provided as Vite plugins. It generates static HTML from React components — this is **not** a SPA. The application lives at the repository root.
+Static site generator built with React 19, TypeScript, and [Minista v5](https://minista.dev/). Minista v5 runs as a wrapper around Vite — the config is a standard Vite config and SSG/asset features are provided as Vite plugins. It generates static HTML from React components — this is **not** a SPA. The application lives at the repository root.
 
 ## Commands
 
@@ -35,7 +35,7 @@ npm run format-fix       # oxfmt with auto-fix
 
 ### Page Rendering Pipeline
 
-Minista v4 generates the `<html>`/`<head>`/`<body>` shell itself and wraps every page in the global layout (`src/layouts/index.tsx`). `<head>` content is injected via `<Head>` from `minista/head`.
+Minista v5 generates the `<html>`/`<head>`/`<body>` shell itself and wraps every page in the global layout (`src/layouts/index.tsx`). `<head>` content is injected via `<Head>` from `minista/head`.
 
 ```
 src/layouts/index.tsx (global layout: SEO meta via <Head>, global scripts, <html lang>)
@@ -45,7 +45,7 @@ src/layouts/index.tsx (global layout: SEO meta via <Head>, global scripts, <html
               └── page content
 ```
 
-Pages use file-based routing in `src/pages/` and export a `metadata` object (the v4 name minista reads) for page metadata (title, description, noindex, draft, rootDir, etc.). Minista spreads each page's `metadata` (plus `url`) into the props of both the global layout and the page component. Within the component tree this object is passed around as the `metadata` prop (type `Metadata`), which LayoutHeader/LayoutFooter/LayoutDefault require. The `rootDir` property sets the relative path back to root (`'./'` for root pages, `'../'` for one level deep, etc.) and is used to construct all internal URLs; the global layout reads minista's `url` prop for canonical/OG URLs.
+Pages use file-based routing in `src/pages/` and export a `metadata` object (the name minista reads) for page metadata (title, description, noindex, draft, rootDir, etc.). Minista spreads each page's `metadata` (plus `url`) into the props of both the global layout and the page component. Within the component tree this object is passed around as the `metadata` prop (type `Metadata`), which LayoutHeader/LayoutFooter/LayoutDefault require. The `rootDir` property sets the relative path back to root (`'./'` for root pages, `'../'` for one level deep, etc.) and is used to construct all internal URLs; the global layout reads minista's `url` prop for canonical/OG URLs.
 
 ### Key Directories (under `src/`)
 
@@ -103,7 +103,7 @@ Vitest with `jsdom` and `@testing-library/react`. Config in `vitest.config.ts` (
 - **Formatting**: Single quotes, no semicolons, 2-space indent, trailing commas (oxfmt, configured in `.oxfmtrc.json`)
 - **Imports**: Grouped with newlines between groups, sorted (oxfmt `sortImports`)
 - **Lint**: oxlint (`.oxlintrc.json`), TypeScript- and React-aware (`typescript`/`react` plugins)
-- **Node**: >= 24.0.0 (pinned to 24.16.0 in `.node-version`)
+- **Node**: >= 26.0.0 (pinned to 26.13.0 in `.node-version`)
 
 ## CI
 
